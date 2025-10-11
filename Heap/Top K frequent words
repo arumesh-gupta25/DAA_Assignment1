@@ -1,0 +1,34 @@
+class Solution {
+    class Pair{
+        String word;
+        int count;
+        Pair(String word,int count){
+            this.word=word;
+            this.count=count;
+        }
+    }
+    public List<String> topKFrequent(String[] words, int k) {
+        HashMap<String,Integer>map=new HashMap<>();
+        for(String s:words){
+            map.put(s,map.getOrDefault(s,0)+1);
+        }
+        PriorityQueue<Pair>pq=new PriorityQueue<>((a,b) -> a.count==b.count ? b.word.compareTo(a.word) : a.count-b.count);
+        for(Map.Entry<String,Integer>entry:map.entrySet()){
+            String str=entry.getKey();
+            int t=entry.getValue();
+            pq.add(new Pair(str,t));
+            if(pq.size()>k){
+                pq.poll();
+            }
+        }
+        List<String>res=new ArrayList<>();
+        while(!pq.isEmpty()){
+            res.add(pq.poll().word);
+        }
+        Collections.reverse(res);
+        return res;
+
+
+
+    }
+}
