@@ -1,0 +1,23 @@
+class Solution {
+    public int nthUglyNumber(int n) {
+        long[]primes={2,3,5};
+        PriorityQueue<Long>pq=new PriorityQueue<>();
+        HashSet<Long>set=new HashSet<>();
+        pq.add(1L);
+        set.add(1L);
+        long ugly=1;
+
+        for(int i=0;i<n;i++){
+            ugly=pq.poll();
+            for(long p:primes){
+                long next=ugly*p;
+                if(!set.contains(next)){
+                    pq.add(next);
+                    set.add(next);
+                }
+            }
+        }
+        return (int)ugly;
+
+    }
+}
